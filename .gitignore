@@ -1,0 +1,14 @@
+# Build
+/target/
+
+# Config overrides
+config/local.toml
+.env
+
+# SQLx offline query cache (regenerated)
+.sqlx/
+
+# Editor
+*.swp
+*.swo
+*~

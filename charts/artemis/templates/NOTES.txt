@@ -1,0 +1,21 @@
+Artemis has been deployed.
+
+{{- if .Values.ingress.enabled }}
+Access the service at:
+{{- range .Values.ingress.hosts }}
+  https://{{ .host }}
+{{- end }}
+{{- else }}
+To access the service, run:
+  kubectl port-forward svc/{{ include "artemis.fullname" . }} {{ .Values.service.port }}:{{ .Values.containerPort }}
+  curl http://localhost:{{ .Values.service.port }}/health
+{{- end }}
+
+API server endpoints:
+  /live    - Liveness (always 200)
+  /ready   - Readiness (200 if database is up)
+  /health  - JSON health report
+  /metrics - Prometheus metrics
+  /graphql - GraphQL API + playground
+  /upload  - Multipart file upload (POST)
+  /download/{artifact_id} - Artifact download

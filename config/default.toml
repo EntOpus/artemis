@@ -1,0 +1,53 @@
+[server]
+host = "0.0.0.0"
+port = 3002
+timeout_seconds = 30
+
+[database]
+url = "postgresql://artemis:password@localhost:5432/artemis"
+max_connections = 20
+min_connections = 5
+run_migrations = true
+
+[nats]
+stream_name = "ARTEMIS_EVENTS"
+max_age_days = 30
+
+[rate_limiting]
+enabled = true
+global_limit = 10000
+per_user_limit = 1000
+per_ip_limit = 100
+burst_size = 10
+
+[observability.logging]
+level = "info"
+format = "pretty"
+
+[observability.tracing]
+enabled = false
+otlp_endpoint = "http://localhost:4317"
+sampling_ratio = 0.1
+
+[observability.metrics]
+enabled = true
+
+[storage]
+backend = "s3"
+signed_url_expiry_seconds = 3600
+
+[storage.s3]
+region = "us-east-1"
+bucket = "artemis-artifacts"
+# endpoint = "http://localhost:9000"   # For S3-compatible (MinIO, LocalStack)
+# access_key_id = ""
+# secret_access_key = ""
+
+# [storage.azure]
+# account_name = "artemisartifacts"
+# container_name = "artifacts"
+# account_key = ""
+# connection_string = ""
+
+[upload]
+max_file_size = 5368709120
